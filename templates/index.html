@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KLEF Student CRT Assistant & Dashboard</title>
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="glow-bg"></div>
+    <div class="app-container">
+        
+        <!-- Application Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <span class="logo-icon">⚡</span>
+                <div class="logo-text">
+                    <h1>KLEF Student Hub</h1>
+                    <p>AI-Powered CRT & Academic Assistant</p>
+                </div>
+            </div>
+            <div class="profile-header-widget" id="headerProfile">
+                <span class="status-dot"></span> Guest Session
+            </div>
+        </header>
+
+        <!-- Main Dashboard Split Grid -->
+        <main class="main-grid">
+            
+            <!-- Left Panel: AI Chatbot Assistant -->
+            <section class="chat-section card glass">
+                <div class="card-header">
+                    <div class="header-info">
+                        <h2>AI Portal Assistant</h2>
+                        <span class="badge llm-badge">FLAN-T5 LLM</span>
+                    </div>
+                    <button class="clear-session-btn" id="clearSession" title="Clear registration details">Reset Session</button>
+                </div>
+                
+                <div class="chat-messages" id="chatMessages">
+                    <!-- Default Bot Greeting -->
+                    <div class="message bot-message">
+                        <div class="message-avatar">🤖</div>
+                        <div class="message-content">
+                            <p>Hi there! I am your AI Student Portal Assistant. I can help you check:</p>
+                            <ul>
+                                <li><strong>Attendance details</strong> (overall % and hourly attendance status)</li>
+                                <li><strong>Class Timetable</strong> (training slots, CRT rooms, and domains)</li>
+                                <li><strong>Fee Balances & Due Dates</strong> (tuition, CRT, and hostel charges)</li>
+                                <li><strong>CDC Internship Drives</strong> (eligibility, stipend, and apply links)</li>
+                            </ul>
+                            <p>Please enter your <strong>10-digit Registration Number</strong> (e.g., <code>2300030045</code>) to load your dashboard, or ask me any question directly!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="quick-prompts">
+                    <button class="prompt-tag" data-prompt="What is my attendance?">📊 Attendance</button>
+                    <button class="prompt-tag" data-prompt="What is my schedule today?">📅 Timetable</button>
+                    <button class="prompt-tag" data-prompt="Are there any fees due?">💳 Fee Dues</button>
+                    <button class="prompt-tag" data-prompt="What internships are open?">🚀 Internships</button>
+                </div>
+
+                <form class="chat-input-area" id="chatInputForm">
+                    <input type="text" id="chatInput" placeholder="Ask about attendance, timetable, fees, or enter Reg No..." autocomplete="off">
+                    <button type="submit" class="send-btn" id="sendBtn">
+                        <svg viewBox="0 0 24 24" class="send-icon">
+                            <path d="M2 21l21-9L2 3v7l15 2-15 2z"></path>
+                        </svg>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Right Panel: Dynamic Student Dashboard -->
+            <section class="dashboard-section">
+                
+                <!-- Dashboard Default Placeholder (Hidden when profile loads) -->
+                <div class="dashboard-placeholder card glass" id="dashboardPlaceholder">
+                    <div class="placeholder-content">
+                        <div class="placeholder-icon">🔒</div>
+                        <h3>Student Dashboard Locked</h3>
+                        <p>Enter your 10-digit Registration Number in the chat assistant to load your academic, attendance, timetable, and internship widgets.</p>
+                        <div class="example-reg-box">
+                            <span>Try testing with these active Registration Numbers:</span>
+                            <div class="reg-tags">
+                                <span class="reg-tag-sample">2300030045</span>
+                                <span class="reg-tag-sample">2300080025</span>
+                                <span class="reg-tag-sample">2300090096</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dashboard Active State -->
+                <div class="dashboard-content hidden" id="dashboardContent">
+                    
+                    <!-- Profile Card -->
+                    <div class="profile-card card glass">
+                        <div class="student-profile-details">
+                            <div class="avatar-large" id="profileAvatar">S</div>
+                            <div class="student-info">
+                                <h2 id="dbStudentName">Student Name</h2>
+                                <p class="reg-no-text">Reg No: <span id="dbRegNo">2300000000</span></p>
+                                <div class="student-badges">
+                                    <span class="badge branch-badge" id="dbBranch">CSE</span>
+                                    <span class="badge dept-badge" id="dbDept">CSE-1</span>
+                                    <span class="badge cluster-badge" id="dbCluster">Cluster C1</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Grid of Widgets -->
+                    <div class="widgets-grid">
+                        
+                        <!-- Attendance Meter Card -->
+                        <div class="card glass widget-card attendance-widget">
+                            <h3>Attendance Summary</h3>
+                            <div class="widget-body attendance-flex">
+                                <div class="progress-ring-container">
+                                    <svg class="progress-ring" width="120" height="120">
+                                        <circle class="progress-ring-circle-bg" stroke="#1f293d" stroke-width="8" fill="transparent" r="50" cx="60" cy="60"/>
+                                        <circle class="progress-ring-circle" id="attendanceCircle" stroke="#10b981" stroke-width="8" fill="transparent" r="50" cx="60" cy="60"/>
+                                    </svg>
+                                    <div class="progress-text" id="attendanceText">0%</div>
+                                </div>
+                                <div class="attendance-stats">
+                                    <div class="stat-item">
+                                        <span class="stat-label">Conducted</span>
+                                        <span class="stat-value" id="attConducted">0</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">Attended</span>
+                                        <span class="stat-value" id="attAttended">0</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">Min. Required</span>
+                                        <span class="stat-value text-green">75%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Timetable Widget -->
+                        <div class="card glass widget-card schedule-widget">
+                            <h3>Today's CRT Timetable</h3>
+                            <div class="widget-body timetable-list" id="timetableList">
+                                <!-- Dynamically populated -->
+                            </div>
+                        </div>
+
+                        <!-- Fees Status Widget -->
+                        <div class="card glass widget-card fees-widget">
+                            <h3>Fee Dues Breakdown</h3>
+                            <div class="widget-body">
+                                <div class="fee-bars">
+                                    <div class="fee-bar-item">
+                                        <div class="bar-header">
+                                            <span>Tuition Fee</span>
+                                            <span id="tuitionDueText">Rs. 0 Due</span>
+                                        </div>
+                                        <div class="progress-bar-container">
+                                            <div class="progress-bar" id="tuitionBar" style="width: 0%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="fee-bar-item">
+                                        <div class="bar-header">
+                                            <span>CRT Training Fee</span>
+                                            <span id="crtDueText">Rs. 0 Due</span>
+                                        </div>
+                                        <div class="progress-bar-container">
+                                            <div class="progress-bar" id="crtBar" style="width: 0%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="fee-bar-item" id="hostelFeeItem">
+                                        <div class="bar-header">
+                                            <span>Hostel Fee</span>
+                                            <span id="hostelDueText">Rs. 0 Due</span>
+                                        </div>
+                                        <div class="progress-bar-container">
+                                            <div class="progress-bar" id="hostelBar" style="width: 0%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="total-dues-summary">
+                                    <span>Total Outstanding:</span>
+                                    <span class="dues-value" id="totalDuesText">Rs. 0</span>
+                                </div>
+                                <button class="pay-btn" onclick="alert('Redirecting to KLEF Payment Gateway...')">Clear Dues Online</button>
+                            </div>
+                        </div>
+
+                        <!-- Career & Internships Widget -->
+                        <div class="card glass widget-card career-widget">
+                            <h3>Matched Internships (CDC)</h3>
+                            <div class="widget-body internship-list" id="internshipList">
+                                <!-- Dynamically populated -->
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
